@@ -1,0 +1,44 @@
+[
+  {
+    "id": "musko-sisanje",
+    "name": "Muško šišanje",
+    "description": "Klasično ili moderno šišanje po želji",
+    "durationMinutes": 30,
+    "price": 1200
+  },
+  {
+    "id": "zensko-sisanje",
+    "name": "Žensko šišanje",
+    "description": "Šišanje i oblikovanje",
+    "durationMinutes": 60,
+    "price": 2000
+  },
+  {
+    "id": "feniranje",
+    "name": "Feniranje",
+    "description": "Feniranje i stilizovanje",
+    "durationMinutes": 45,
+    "price": 1500
+  },
+  {
+    "id": "farbanje",
+    "name": "Farbanje kose",
+    "description": "Farbanje u željenu nijansu",
+    "durationMinutes": 90,
+    "price": 3500
+  },
+  {
+    "id": "pramenovi",
+    "name": "Pramenovi",
+    "description": "Melirani pramenovi/highlights",
+    "durationMinutes": 120,
+    "price": 4500
+  },
+  {
+    "id": "pranje kose",
+    "name": "Pranje kose",
+    "description": "Detaljno pranje i nega kose",
+    "durationMinutes": 30,
+    "price": 800
+  }
+]

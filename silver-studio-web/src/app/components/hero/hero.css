@@ -1,0 +1,105 @@
+.hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,11,12,0.55) 0%, rgba(11,11,12,0.85) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--silver-muted);
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(42px, 7vw, 84px);
+  line-height: 1.05;
+  color: var(--silver-light);
+  max-width: 900px;
+}
+
+.hero p {
+  margin-top: 28px;
+  font-size: 16px;
+  color: var(--silver-muted);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.cta-solid {
+  background: var(--silver-light);
+  border: 1px solid var(--silver-light);
+  color: var(--bg);
+  padding: 15px 36px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.cta-solid:hover {
+  background: var(--silver);
+  transform: translateY(-1px);
+}
+
+.actions .cta-outline {
+  background: transparent;
+  border: 1px solid var(--silver-muted);
+  color: var(--silver-light);
+  padding: 15px 36px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.actions .cta-outline:hover {
+  border-color: var(--silver-light);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero-bg {
+  height: 130%; /* veće od 100%, da ima "rezerve" za parallax pomeraj */
+  top: -15%;
+}

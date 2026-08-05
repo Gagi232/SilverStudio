@@ -1,0 +1,91 @@
+<section class="booking" id="zakazivanje">
+  <span class="eyebrow">ZAKAZIVANJE</span>
+  <h2>Zakaži termin</h2>
+
+  @if (status() === 'success') {
+    <div class="confirmation">
+      <p>Termin je uspešno zakazan!</p>
+      <button class="cta-outline" (click)="reset()">Zakaži još jedan</button>
+    </div>
+  } @else {
+
+    <!-- Korak 1: izbor usluge -->
+    <div class="step">
+      <span class="step-label">1. Izaberite uslugu</span>
+      <div class="service-picker">
+        @for (service of services(); track service.id) {
+          <button
+            class="service-chip"
+            [class.active]="selectedService()?.id === service.id"
+            (click)="selectService(service)">
+            {{ service.name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Korak 2: izbor dana i termina -->
+    @if (selectedService()) {
+      <div class="step">
+        <span class="step-label">2. Izaberite dan</span>
+        <div class="day-picker">
+          @for (day of days(); track day) {
+            <button
+              class="day-chip"
+              [class.active]="selectedDay() === day"
+              (click)="selectDay(day)">
+              {{ day }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    @if (selectedDay()) {
+      <div class="step">
+        <span class="step-label">3. Izaberite termin</span>
+        <div class="slot-picker">
+          @for (slot of slotsForSelectedDay(); track slot.start) {
+            <button
+              class="slot-chip"
+              [class.active]="selectedSlot()?.start === slot.start"
+              [disabled]="!slot.isAvailable"
+              (click)="selectSlot(slot)">
+              {{ slot.start.slice(11, 16) }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Korak 3: forma -->
+    @if (selectedSlot()) {
+      <div class="step">
+        <span class="step-label">4. Vaši podaci</span>
+        <div class="form">
+          <input
+            type="text"
+            placeholder="Ime i prezime"
+            [value]="clientName()"
+            (input)="clientName.set($any($event.target).value)">
+          <input
+            type="tel"
+            placeholder="Broj telefona"
+            [value]="clientPhone()"
+            (input)="clientPhone.set($any($event.target).value)">
+
+          @if (status() === 'error') {
+            <p class="error">{{ errorMessage() }}</p>
+          }
+
+          <button
+            class="cta-solid"
+            [disabled]="!clientName() || !clientPhone() || status() === 'loading'"
+            (click)="confirmBooking()">
+            {{ status() === 'loading' ? 'Zakazivanje...' : 'Potvrdi termin' }}
+          </button>
+        </div>
+      </div>
+    }
+  }
+</section>

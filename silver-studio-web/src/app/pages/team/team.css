@@ -1,0 +1,50 @@
+.page-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.placeholder-img {
+  aspect-ratio: 1/1;
+  background: linear-gradient(135deg, #1a1a1c, #0f0f10);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.member-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--silver-light);
+}
+
+.member-role {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--silver-muted);
+}
+
+.member-bio {
+  font-size: 14px;
+  color: var(--silver-muted);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+.empty-state {
+  color: var(--silver-muted);
+  text-align: center;
+  padding: 60px 0;
+}

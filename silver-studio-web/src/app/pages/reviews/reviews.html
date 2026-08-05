@@ -1,0 +1,29 @@
+<section class="page-header" appReveal>
+  <span class="eyebrow">UTISCI KLIJENATA</span>
+  <h1>Recenzije</h1>
+  <p>Ono što nas najviše raduje — reči naših klijenata.</p>
+</section>
+
+<section class="page-section">
+  <div class="rating-badge" appReveal>
+    <span class="score">5.0</span>
+    <span class="stars">★★★★★</span>
+    <span class="count">200+ Google recenzija</span>
+  </div>
+
+  <div class="reviews-grid">
+    @for (review of reviews(); track review.id; let i = $index) {
+      <div class="review-card" appReveal [revealDelay]="(i % 4) * 80">
+        <span class="quote-mark">"</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">{{ review.text }}</p>
+        <div class="review-footer">
+          <span class="reviewer-initial">{{ review.author.charAt(0) }}</span>
+          <span class="review-author">{{ review.author }}</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-state">Recenzije uskoro stižu.</p>
+    }
+  </div>
+</section>

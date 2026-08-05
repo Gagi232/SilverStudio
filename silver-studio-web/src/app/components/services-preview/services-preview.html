@@ -1,0 +1,16 @@
+<section class="page-section" appReveal>
+  <span class="eyebrow">USLUGE</span>
+  <h2>Izdvajamo</h2>
+
+  <div class="preview-grid">
+    @for (service of featured(); track service.id; let i = $index) {
+      <a routerLink="/usluge" class="preview-card" appReveal [revealDelay]="i * 100">
+        <img [src]="service.image" [alt]="service.name" class="preview-img">
+        <span class="preview-name">{{ service.name }}</span>
+        <span class="preview-price">od {{ service.price }} RSD</span>
+      </a>
+    }
+  </div>
+
+  <a routerLink="/usluge" class="cta-outline see-all">POGLEDAJ SVE USLUGE</a>
+</section>

@@ -1,0 +1,28 @@
+<section class="page-header" appReveal>
+  <span class="eyebrow">RADOVI</span>
+  <h1>Galerija</h1>
+  <p>Pregled naših radova — od suptilnih pramenova do potpune promene boje.</p>
+</section>
+
+<section class="page-section">
+  <div class="filter-bar" appReveal>
+    @for (cat of categories; track cat) {
+      <button
+        class="filter-chip"
+        [class.active]="activeCategory() === cat"
+        (click)="activeCategory.set(cat)">
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <div class="gallery-grid">
+    @for (item of filteredItems(); track item.id; let i = $index) {
+      <div class="gallery-item" appReveal [revealDelay]="(i % 4) * 80">
+        <img [src]="item.imageUrl" [alt]="item.category" class="gallery-img">
+      </div>
+    } @empty {
+      <p class="empty-state">Slike uskoro stižu.</p>
+    }
+  </div>
+</section>

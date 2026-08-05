@@ -1,0 +1,19 @@
+<section class="page-section" appReveal>
+  <span class="eyebrow">@silver_studio_dragan_rakic</span>
+  <h2>Pratite nas na Instagramu</h2>
+
+  <div class="insta-grid">
+    @for (img of placeholderItems; track img) {
+      <a href="https://instagram.com/silver_studio_dragan_rakic" target="_blank" class="insta-item">
+        <img [src]="img" alt="Instagram objava">
+        <div class="insta-overlay">
+          <span class="insta-icon">📷</span>
+        </div>
+      </a>
+    }
+  </div>
+
+  <a href="https://instagram.com/silver_studio_dragan_rakic" target="_blank" class="cta-outline see-all">
+    PRATI NA INSTAGRAMU
+  </a>
+</section>

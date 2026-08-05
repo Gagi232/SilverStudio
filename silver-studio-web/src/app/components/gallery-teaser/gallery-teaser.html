@@ -1,0 +1,12 @@
+<section class="page-section" appReveal>
+  <span class="eyebrow">RADOVI</span>
+  <h2>Galerija</h2>
+
+  <div class="teaser-grid">
+  @for (img of placeholderItems; track img;  let i = $index) {
+    <img [src]="img" alt="Rad iz salona" class="teaser-img" appReveal [revealDelay]="i * 100">
+  }
+</div>
+
+  <a routerLink="/galerija" class="cta-outline see-all">POGLEDAJ GALERIJU</a>
+</section>

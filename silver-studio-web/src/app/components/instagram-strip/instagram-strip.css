@@ -1,0 +1,68 @@
+.page-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.insta-item {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  display: block;
+}
+
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.insta-item:hover img {
+  transform: scale(1.06);
+}
+
+.insta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 12, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.insta-item:hover .insta-overlay {
+  opacity: 1;
+}
+
+.insta-icon {
+  font-size: 24px;
+}
+
+.see-all { display: inline-block; margin-top: 48px; }
+
+.cta-outline {
+  background: transparent;
+  border: 1px solid var(--silver);
+  color: var(--silver-light);
+  padding: 10px 22px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.cta-outline:hover { background: var(--silver); color: var(--bg); }
+
+@media (max-width: 600px) {
+  .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+}

@@ -1,0 +1,6 @@
+@SilverStudio_HostAddress = http://localhost:5291
+
+GET {{SilverStudio_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

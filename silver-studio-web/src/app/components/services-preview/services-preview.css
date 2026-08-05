@@ -1,0 +1,56 @@
+.page-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-img {
+  aspect-ratio: 3/4;
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.preview-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--silver-light);
+  margin-top: 4px;
+}
+
+.preview-price {
+  font-size: 13px;
+  color: var(--silver-muted);
+}
+
+.see-all {
+  display: inline-block;
+  margin-top: 48px;
+}
+
+.cta-outline {
+  background: transparent;
+  border: 1px solid var(--silver);
+  color: var(--silver-light);
+  padding: 10px 22px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.cta-outline:hover { background: var(--silver); color: var(--bg); }
