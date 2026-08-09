@@ -4,3 +4,7 @@
 
 *.user
 *.suo
+
+SilverStudio/Data/silver.json
+SilverStudio/token_store/
+*.Backup.tmp
