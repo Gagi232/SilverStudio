@@ -25,7 +25,7 @@ export interface BookingRequest {
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private baseUrl = 'https://localhost:7241'; // zameni tačnim portom backend-a
+  private baseUrl = 'https://silverstudio-zh2s.onrender.com';
 
   constructor(private http: HttpClient) {}
 
