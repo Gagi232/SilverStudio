@@ -76,23 +76,31 @@ namespace SilverStudio.Services
 
         public async Task CreateBookingAsync(BookingRequest request, DateTime end)
         {
+            var startUtc = TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(request.StartTime, DateTimeKind.Unspecified), BelgradeTz);
+            var endUtc = TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(end, DateTimeKind.Unspecified), BelgradeTz);
+
             var newEvent = new Event
             {
                 Summary = $"{request.ServiceId} — {request.ClientName}",
                 Description = $"Telefon: {request.ClientPhone}",
-                Start = new EventDateTime { DateTimeDateTimeOffset = request.StartTime, TimeZone = "Europe/Belgrade" },
-                End = new EventDateTime { DateTimeDateTimeOffset = end, TimeZone = "Europe/Belgrade" }
+                Start = new EventDateTime { DateTimeDateTimeOffset = new DateTimeOffset(startUtc, TimeSpan.Zero), TimeZone = "Europe/Belgrade" },
+                End = new EventDateTime { DateTimeDateTimeOffset = new DateTimeOffset(endUtc, TimeSpan.Zero), TimeZone = "Europe/Belgrade" }
             };
 
             await _calendarService.Events.Insert(newEvent, CalendarId).ExecuteAsync();
         }
 
+        private static readonly TimeZoneInfo BelgradeTz = TimeZoneInfo.FindSystemTimeZoneById("Europe/Belgrade");
+
         private async Task<List<(DateTime Start, DateTime End)>> GetBusyIntervalsAsync(DateTime start, DateTime end)
         {
+            var startUtc = TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(start, DateTimeKind.Unspecified), BelgradeTz);
+            var endUtc = TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(end, DateTimeKind.Unspecified), BelgradeTz);
+
             var request = new FreeBusyRequest
             {
-                TimeMinDateTimeOffset = start,
-                TimeMaxDateTimeOffset = end,
+                TimeMinDateTimeOffset = new DateTimeOffset(startUtc, TimeSpan.Zero),
+                TimeMaxDateTimeOffset = new DateTimeOffset(endUtc, TimeSpan.Zero),
                 Items = new List<FreeBusyRequestItem> { new() { Id = CalendarId } }
             };
 
@@ -100,7 +108,10 @@ namespace SilverStudio.Services
             var busyTimes = response.Calendars[CalendarId].Busy;
 
             return busyTimes
-                .Select(b => (b.StartDateTimeOffset!.Value.DateTime, b.EndDateTimeOffset!.Value.DateTime))
+                .Select(b => (
+                    TimeZoneInfo.ConvertTimeFromUtc(b.StartDateTimeOffset!.Value.UtcDateTime, BelgradeTz),
+                    TimeZoneInfo.ConvertTimeFromUtc(b.EndDateTimeOffset!.Value.UtcDateTime, BelgradeTz)
+                ))
                 .ToList();
         }
     }
