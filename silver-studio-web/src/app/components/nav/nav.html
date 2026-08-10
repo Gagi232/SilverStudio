@@ -1,15 +1,33 @@
 <nav class="nav">
   <a routerLink="/" class="logo">
-  <span class="logo-main">SILVER STUDIO</span>
-  <span class="logo-sub">by Dragan Rakić</span>
-</a>
+    <span class="logo-main">SILVER STUDIO</span>
+    <span class="logo-sub">by Dragan Rakić</span>
+  </a>
+
   <div class="links">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">POČETNA</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">POČETNA</a>
     <a routerLink="/usluge" routerLinkActive="active">USLUGE</a>
     <a routerLink="/galerija" routerLinkActive="active">GALERIJA</a>
     <a routerLink="/nas-tim" routerLinkActive="active">NAŠ TIM</a>
     <a routerLink="/recenzije" routerLinkActive="active">RECENZIJE</a>
     <a routerLink="/kontakt" routerLinkActive="active">KONTAKT</a>
   </div>
-  <button class="cta-outline" routerLink="/zakazivanje">ZAKAŽI TERMIN</button>
+
+  <button class="cta-outline desktop-only" routerLink="/zakazivanje">ZAKAŽI TERMIN</button>
+
+  <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen()" aria-label="Meni">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 </nav>
+
+<div class="mobile-menu" [class.open]="menuOpen()">
+  <a routerLink="/" (click)="closeMenu()">POČETNA</a>
+  <a routerLink="/usluge" (click)="closeMenu()">USLUGE</a>
+  <a routerLink="/galerija" (click)="closeMenu()">GALERIJA</a>
+  <a routerLink="/nas-tim" (click)="closeMenu()">NAŠ TIM</a>
+  <a routerLink="/recenzije" (click)="closeMenu()">RECENZIJE</a>
+  <a routerLink="/kontakt" (click)="closeMenu()">KONTAKT</a>
+  <button class="cta-solid" routerLink="/zakazivanje" (click)="closeMenu()">ZAKAŽI TERMIN</button>
+</div>
